@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model authors {
+  id       BigInt  @id @default(autoincrement())
+  name     String  @unique(map: "name") @db.VarChar(100)
+  country  String  @db.VarChar(80)
+  website  String? @db.VarChar(255)
+  isActive Boolean @default(true) @map("is_active")
+  books    books[]
+}
+
+model books {
+  id            BigInt    @id @default(autoincrement())
+  isbn          String    @unique(map: "isbn") @db.VarChar(30)
+  title         String    @db.VarChar(150)
+  authorId      BigInt    @map("author_id")
+  category      String    @db.VarChar(50)
+  price         Decimal   @db.Decimal(10, 2)
+  pages         Int
+  stock         Int       @default(0)
+  status        String    @default("AVAILABLE") @db.VarChar(30)
+  publishedDate DateTime? @map("published_date") @db.Date
+  author        authors   @relation(fields: [authorId], references: [id], onUpdate: NoAction, map: "fk_books_author")
+
+  @@index([authorId], map: "idx_books_author_id")
+  @@index([category], map: "idx_books_category")
+  @@index([price], map: "idx_books_price")
+  @@index([status], map: "idx_books_status")
+}

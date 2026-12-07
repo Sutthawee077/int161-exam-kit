@@ -1,0 +1,26 @@
+{
+  "name": "final-exam-for-6812346789",
+  "version": "1.0.0",
+  "description": "INT161 Practical Final Exam Simulation (Adapted from Instructor Template)",
+  "main": "src/app-for-6812346789.js",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node src/app-for-6812346789.js",
+    "dev": "node --watch src/app-for-6812346789.js",
+    "prisma:pull": "npx prisma db pull",
+    "prisma:generate": "npx prisma generate",
+    "test:exam": "node tests/test-runner.mjs"
+  },
+  "dependencies": {
+    "@prisma/adapter-mariadb": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "dotenv": "^16.4.7",
+    "express": "^5.2.1",
+    "http-status": "^2.1.0",
+    "mariadb": "^3.5.4",
+    "mysql2": "^3.24.3",
+    "prisma": "^7.10.1",
+    "zod": "^4.6.7"
+  }
+}
